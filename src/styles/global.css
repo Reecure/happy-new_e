@@ -1,0 +1,148 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+#root {
+    position: relative;
+}
+
+#root::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--vignette);
+    pointer-events: none;
+    z-index: 1000;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+img,
+svg,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+::selection {
+    background: var(--lavender);
+    color: var(--bg);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--lavender-deep);
+    color: var(--on-accent);
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--bg-deep);
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), filter 0.15s var(--ease-out);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--bg-deep);
+}
+
+.surface {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: background 0.15s var(--ease-out);
+}
+
+.surface.is-interactive:hover {
+    background: var(--surface-raised);
+}
+
+.sticker {
+    background: var(--sticker-edge);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sticker);
+}
+
+.sticker img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.die-cut {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+    filter: drop-shadow(3px 0 0 var(--sticker-edge)) drop-shadow(-3px 0 0 var(--sticker-edge))
+        drop-shadow(0 3px 0 var(--sticker-edge)) drop-shadow(0 -3px 0 var(--sticker-edge))
+        drop-shadow(0 4px 0 var(--bg-deep));
+}
+
+.photo-frame {
+    border: 6px solid var(--sticker-edge);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

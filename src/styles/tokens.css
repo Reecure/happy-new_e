@@ -1,0 +1,39 @@
+:root {
+    color-scheme: dark;
+
+    --bg: #1a1626;
+    --bg-deep: #120f1c;
+    --surface: #262036;
+    --surface-raised: #332a4a;
+    --line: #463b63;
+    --text: #eee8fa;
+    --text-muted: #a99cc9;
+    --sticker-edge: #f4effc;
+
+    --lavender: #b9a3f2;
+    --lavender-deep: #7c5fd0;
+    --gold: #f6cf72;
+    --pink: #efa3cc;
+    --berry: #d65a8a;
+    --mint: #8ed8b5;
+    --sky: #9cc3f5;
+    --cardboard: #a88a70;
+
+    --on-accent: #ffffff;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    --shadow-sticker: 0 4px 0 var(--bg-deep);
+    --shadow-soft: 0 10px 30px color-mix(in srgb, var(--bg-deep) 70%, transparent);
+    --ring: 0 0 0 3px color-mix(in srgb, var(--lavender) 55%, transparent);
+    --vignette: radial-gradient(ellipse at center, transparent 55%, var(--bg-deep) 100%);
+
+    --font-sans: "Onest Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Unbounded Variable", "Onest Variable", system-ui, sans-serif;
+
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

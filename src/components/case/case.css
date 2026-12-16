@@ -1,0 +1,335 @@
+.case-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
+  backdrop-filter: blur(6px);
+  animation: case-fade-in 0.35s var(--ease-out);
+}
+
+.case-screen.is-hidden {
+  display: none;
+}
+
+.case-screen.is-closable {
+  cursor: pointer;
+}
+
+.roulette {
+  width: min(920px, 90vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  justify-items: center;
+  cursor: default;
+  animation: roulette-rise 0.45s var(--ease-out);
+}
+
+.roulette__viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.roulette__track {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.roulette__strip {
+  display: flex;
+  padding: 18px 0;
+  will-change: transform;
+}
+
+.roulette__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--gold);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.roulette__marker::before,
+.roulette__marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+}
+
+.roulette__marker::before {
+  top: 0;
+  border-top-color: var(--gold);
+}
+
+.roulette__marker::after {
+  bottom: 0;
+  border-bottom-color: var(--gold);
+}
+
+.roulette.phase--teasing .roulette__marker {
+  animation: marker-nervous 0.18s ease-in-out infinite alternate;
+}
+
+.roulette__footer {
+  min-height: 96px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+}
+
+.roulette__caption {
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 500;
+  animation: case-fade-in 0.3s var(--ease-out);
+}
+
+.roulette.phase--teasing .roulette__caption {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.roulette__result {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  animation: result-pop 0.4s var(--ease-out);
+}
+
+.case-card {
+  flex: none;
+  height: 148px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border-bottom: 4px solid var(--rarity);
+  overflow: hidden;
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.case-card__art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  min-height: 0;
+}
+
+.case-card__art img {
+  max-height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px var(--bg-deep));
+}
+
+.case-card__placeholder {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--rarity);
+  opacity: 0.55;
+  transform: rotate(45deg);
+}
+
+.case-card__star {
+  font-size: 54px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.case-card__name {
+  display: grid;
+  padding: 0 10px 8px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.case-card__weapon {
+  color: var(--text-muted);
+}
+
+.case-card__skin {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.case-card.is-teased {
+  box-shadow: 0 0 0 2px var(--gold);
+  transform: scale(1.03);
+}
+
+.case-card.is-dimmed {
+  opacity: 0.28;
+}
+
+.case-card.is-winner {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 2px var(--rarity);
+}
+
+.gift-box {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: gift-drop 0.7s var(--ease-bounce) both, gift-wiggle 2.8s ease-in-out 1.2s infinite;
+}
+
+.gift-box svg {
+  overflow: visible;
+  transition: transform 0.2s var(--ease-bounce);
+}
+
+.gift-box:hover svg {
+  transform: scale(1.06);
+}
+
+.gift-box.is-open {
+  animation: gift-drop 0.7s var(--ease-bounce) both;
+}
+
+.gift-box__lid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+
+.gift-box.is-open .gift-box__lid {
+  transform: translate(-22px, -56px) rotate(-32deg);
+  opacity: 0;
+}
+
+.gift-box__glow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 0.4s 0.15s;
+}
+
+.gift-box.is-open .gift-box__glow {
+  opacity: 1;
+  animation: glow-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.prank {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.prank__trash {
+  position: absolute;
+  translate: -50% -50%;
+  filter: drop-shadow(0 8px 12px var(--bg-deep));
+  animation: prank-pop 0.3s var(--ease-bounce) both;
+}
+
+.prank__joke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -4deg;
+  padding: 16px 28px;
+  border-radius: 16px;
+  background: var(--sticker-edge);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  box-shadow: 0 6px 0 var(--bg-deep);
+  animation: prank-pop 0.35s var(--ease-bounce) both;
+}
+
+@keyframes prank-pop {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes gift-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-160px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes gift-wiggle {
+  0%,
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+  84% {
+    rotate: -6deg;
+  }
+  88% {
+    rotate: 6deg;
+  }
+  92% {
+    rotate: -4deg;
+  }
+  96% {
+    rotate: 3deg;
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    transform: scale(0.92);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes marker-nervous {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(calc(-50% + 2px));
+  }
+}
+
+@keyframes result-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes roulette-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes case-fade-in {
+  from {
+    opacity: 0;
+  }
+}
