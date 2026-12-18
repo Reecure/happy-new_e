@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CaseCard } from "./CaseCard";
 import { PRANK_IMAGE } from "./assets";
 import { CAPTIONS, DONE_NOTE, PRANK, ROULETTE, STEP } from "./config";
-import { playChime, playPop, playTease, playTick } from "./sfx";
+//import { playChime, playPop, playTease, playTick } from "./sfx";
 import { buildStrip } from "./strip";
 import type { CaseItem, Phase } from "./types";
 import "./case.css";
