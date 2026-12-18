@@ -5,15 +5,15 @@ export const WINNER: CaseItem = {
   id: "winner",
   weapon: "Desert Eagle",
   skin: "Дигле",
-  rarity: "pink",
+  rarity: "red",
   image: WINNER_IMAGE,
 };
 
 export const TEASE: CaseItem = {
   id: "tease",
-  weapon: "★",
+  weapon: "Калашик",
   skin: "Чета крутое)",
-  rarity: "gold",
+  rarity: "blue",
   image: TEASE_IMAGE,
 };
 
