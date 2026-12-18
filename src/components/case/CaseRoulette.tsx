@@ -68,7 +68,7 @@ export function CaseRoulette({ pool, winner, tease, onFinish }: Props) {
         const index = Math.floor((viewport.clientWidth / 2 - x) / STEP);
         if (index !== last) {
           if (last !== -1) {
-            playTick();
+            //playTick();
             markerRef.current?.animate(
                 [{ transform: "translateX(-50%) scaleY(1.12)" }, { transform: "translateX(-50%) scaleY(1)" }],
                 { duration: 90 },
@@ -103,11 +103,11 @@ export function CaseRoulette({ pool, winner, tease, onFinish }: Props) {
           if (!aliveRef.current) return;
           spin.pause();
           setPrank("trash");
-          playPop();
+          // playPop();
           await wait(PRANK.trashMs);
           if (!aliveRef.current) return;
           setPrank("joke");
-          playTease();
+          // playTease();
           await wait(PRANK.jokeMs);
           if (!aliveRef.current) return;
           setPrank(null);
@@ -120,7 +120,7 @@ export function CaseRoulette({ pool, winner, tease, onFinish }: Props) {
         if (!aliveRef.current) return;
 
         setPhase("teasing");
-        playTease();
+        //playTease();
         await wait(ROULETTE.teasePauseMs);
         if (!aliveRef.current) return;
 
@@ -136,7 +136,7 @@ export function CaseRoulette({ pool, winner, tease, onFinish }: Props) {
 
         cancelAnimationFrame(rafRef.current);
         setPhase("done");
-        playChime();
+        // playChime();
         onFinishRef.current?.(winner);
       } catch {
         cancelAnimationFrame(rafRef.current);
@@ -222,7 +222,6 @@ export function CaseRoulette({ pool, winner, tease, onFinish }: Props) {
                           }}
                       />
                   ))}
-              {prank === "joke" && <div className="prank__joke">{PRANK.jokeText}</div>}
             </div>
         )}
       </div>
