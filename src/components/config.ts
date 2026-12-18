@@ -2,9 +2,9 @@ import { palette } from "../styles/theme";
 import type { OrnamentDef, Skein, SkeinId } from "./types";
 
 export const SKEINS: readonly Skein[] = [
-  { id: "warm", label: "Тёплая гирлянда", colors: [palette.gold] },
+  { id: "warm", label: "Теплая гирлянда", colors: [palette.gold] },
   { id: "rgb", label: "RGB гирлянда", colors: [palette.berry, palette.mint, palette.sky] },
-  { id: "mint", label: "Зелёная гирлянда", colors: [palette.mint] },
+  { id: "mint", label: "Зеленая гирлянда", colors: [palette.mint] },
 ];
 
 export const SKEIN_BY_ID = Object.fromEntries(SKEINS.map((s) => [s.id, s])) as Record<SkeinId, Skein>;
